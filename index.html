@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Exception Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">GA</span>
+        <div>
+          <h1>Delivery Exception Management</h1>
+          <p class="subtitle">GreyAtom Logistics · Operations Tools</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Summary counts -->
+    <section class="stats" aria-label="Issue summary">
+      <div class="stat-card">
+        <span class="stat-label">Total Issues</span>
+        <span class="stat-value" id="totalCount">0</span>
+      </div>
+      <div class="stat-card stat-open">
+        <span class="stat-label">Open</span>
+        <span class="stat-value" id="openCount">0</span>
+      </div>
+      <div class="stat-card stat-resolved">
+        <span class="stat-label">Resolved</span>
+        <span class="stat-value" id="resolvedCount">0</span>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <!-- Report form -->
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">Report Delivery Exception</h2>
+        <form id="exceptionForm" novalidate>
+
+          <div class="field">
+            <label for="deliveryId">Delivery ID</label>
+            <input type="text" id="deliveryId" name="deliveryId" placeholder="e.g. DEL-1042" required>
+            <span class="error-msg" id="deliveryIdError">Delivery ID is required.</span>
+          </div>
+
+          <div class="field">
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" name="customerName" placeholder="e.g. Ravi Shah" required>
+            <span class="error-msg" id="customerNameError">Customer name is required.</span>
+          </div>
+
+          <div class="field">
+            <label for="issueType">Issue Type</label>
+            <select id="issueType" name="issueType" required>
+              <option value="" disabled selected>Select an issue</option>
+              <option value="Address Not Found">Address Not Found</option>
+              <option value="Customer Not Available">Customer Not Available</option>
+              <option value="Payment Issue">Payment Issue</option>
+              <option value="Package Damaged">Package Damaged</option>
+            </select>
+            <span class="error-msg" id="issueTypeError">Please select an issue type.</span>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Priority</span>
+            <div class="radio-group" id="priorityGroup">
+              <label class="radio-option">
+                <input type="radio" name="priority" value="Low">
+                <span>Low</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="priority" value="Medium">
+                <span>Medium</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="priority" value="High">
+                <span>High</span>
+              </label>
+            </div>
+            <span class="error-msg" id="priorityError">Please choose a priority.</span>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Additional context for the operations team..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Log Exception</button>
+        </form>
+      </section>
+
+      <!-- Table + filters -->
+      <section class="panel table-panel" aria-labelledby="tableTitle">
+        <div class="table-panel-header">
+          <h2 id="tableTitle">Reported Exceptions</h2>
+
+          <div class="filters">
+            <div class="filter-field">
+              <label for="filterType">Issue Type</label>
+              <select id="filterType">
+                <option value="All">All Types</option>
+                <option value="Address Not Found">Address Not Found</option>
+                <option value="Customer Not Available">Customer Not Available</option>
+                <option value="Payment Issue">Payment Issue</option>
+                <option value="Package Damaged">Package Damaged</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus">
+                <option value="All">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="exceptionTable">
+            <thead>
+              <tr>
+                <th>Delivery ID</th>
+                <th>Customer</th>
+                <th>Issue Type</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Rows injected by JavaScript -->
+            </tbody>
+          </table>
+
+          <p class="empty-state" id="emptyState">No delivery exceptions reported yet.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
